@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "memcached",
   "repo": "https://github.com/memcached/memcached",
-  "ref": "1.6.45",
-  "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
+  "ref": "1.6.46",
+  "commit": "9169bcaacbb2a11859fe6a7fc3a370a1385bf9a2",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

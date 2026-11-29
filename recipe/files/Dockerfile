@@ -10,12 +10,12 @@ RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
 WORKDIR /src
 COPY vendored/memcached-src/ .
-ARG SOURCE_DATE_EPOCH=1795161105
+ARG SOURCE_DATE_EPOCH=1795950102
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 RUN ./configure --prefix=/opt/memcached --enable-tls
 RUN make -j"$(nproc)"
 RUN make install
-RUN /opt/memcached/bin/memcached -V | grep -qx 'memcached 1.6.45'
+RUN /opt/memcached/bin/memcached -V | grep -qx 'memcached 1.6.46'
 RUN set -eu; find /opt/memcached -type f | LC_ALL=C sort | while read -r f; do \
       readelf -h "$f" >/dev/null 2>&1 || continue; \
       readelf -lW "$f" | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; \
@@ -28,11 +28,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1795161105
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1795950102
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
 FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1795161105
+ARG SOURCE_DATE_EPOCH=1795950102
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'memcache:x:999:999::/home/memcache:/bin/sh\n' >> /rootfs/etc/passwd && printf 'memcache:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/home/memcache && chown -R 999:999 /rootfs/home/memcache
@@ -52,19 +52,23 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1795161105
+ARG SOURCE_DATE_EPOCH=1795950102
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin PATH=/opt/memcached/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 LABEL org.opencontainers.image.title="memcached"
-LABEL org.opencontainers.image.source="https://github.com/memcached/memcached"
-LABEL org.opencontainers.image.description="memcached 1.6.45 in-memory key-value cache, compiled from source, non-root on port 11211"
-LABEL org.opencontainers.image.version="1.6.45-CE-ubuntu24.04-r6"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/memcached"
+LABEL org.opencontainers.image.description="memcached 1.6.46 in-memory key-value cache, compiled from source, non-root on port 11211"
+LABEL org.opencontainers.image.version="1.6.46-CE-ubuntu24.04-r1"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="memcached"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-c"
-LABEL org.opencontainers.image.revision="2d51e364799bc9698bd4b11728ea978cea12da6e"
+LABEL org.opencontainers.image.revision="9169bcaacbb2a11859fe6a7fc3a370a1385bf9a2"
+LABEL readystack.upstream.source="https://github.com/memcached/memcached"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/memcached"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/memcached#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 HEALTHCHECK --interval=10s --timeout=10s --start-period=5s \
   CMD bash -c 'exec 3<>/dev/tcp/127.0.0.1/11211 && printf "version\r\n" >&3 && IFS= read -r -t 5 l <&3 && case "$l" in VERSION*) exit 0;; esac; exit 1' || exit 1
 WORKDIR /home/memcache

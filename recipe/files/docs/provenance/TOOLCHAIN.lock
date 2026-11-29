@@ -7,7 +7,7 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1132,
+  "chain_id": 1310,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -51,7 +51,7 @@
       "./configure --prefix=/opt/memcached --enable-tls",
       "make -j\"$(nproc)\"",
       "make install",
-      "/opt/memcached/bin/memcached -V | grep -qx 'memcached 1.6.45'"
+      "/opt/memcached/bin/memcached -V | grep -qx 'memcached 1.6.46'"
     ],
     "build_packages": [
       "build-essential",
@@ -64,18 +64,18 @@
     ],
     "build_system": "make",
     "builder_image": "ubuntu:24.04",
-    "commit": "2d51e364799bc9698bd4b11728ea978cea12da6e",
-    "commit_epoch": 1783656714,
+    "commit": "9169bcaacbb2a11859fe6a7fc3a370a1385bf9a2",
+    "commit_epoch": 1795905795,
     "install_prefix": "/opt/memcached",
-    "ref": "1.6.45",
+    "ref": "1.6.46",
     "repo": "https://github.com/memcached/memcached",
-    "source_date_epoch": 1795161105,
+    "source_date_epoch": 1795950102,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 1.6.45-CE-ubuntu24.04-r6 was cut (2026-11-20T07:51:45Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 2d51e364799b, dated 2026-07-10T04:11:54Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 1.6.46-CE-ubuntu24.04-r1 was cut (2026-11-29T11:01:42Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9169bcaacbb2, dated 2026-11-28T22:43:15Z (source.commit_epoch).",
     "source_prep": [
-      "./autogen.sh && grep -qx 'm4_define(\\[VERSION_NUMBER\\], \\[1.6.45\\])' version.m4"
+      "./autogen.sh && grep -qx 'm4_define(\\[VERSION_NUMBER\\], \\[1.6.46\\])' version.m4"
     ],
     "vendored_deps": true
   },
-  "version": "1.6.45"
+  "version": "1.6.46"
 }
