@@ -1,4 +1,4 @@
-# Provenance — memcached (`1.6.46-CE-ubuntu24.04-r1`)
+# Provenance — memcached (`1.6.46-CE-ubuntu24.04-r2`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-c`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1795950102` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796190787` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/memcached:1.6.46-CE-ubuntu24.04-r1` — index digest `sha256:02c1f7daa6bd7f27d1d7cf0ff468a7ca92c9f6fb1ed9f45f4e23a94746897771` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:391c6af57d420165f6b5bb90665321e873d5ac23bb8b6ecd05a5e0cd0c41a657` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/memcached:1.6.46-CE-ubuntu24.04-r2` — index digest `sha256:ac6abff149c93ca63e7ac77e84f036f392e26e4d7576354f731a531e25cfc6ca` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:8a2d93856f42b683a7e13150c8e743a91ddcae02226d25982fb8f71c1db1084d` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/memcached:1.6.46-CE-ubuntu24.04-r1`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/memcached:1.6.46-CE-ubuntu24.04-r2`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r1.trail.json`, published beside this archive and signed with the release key (`ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r1.trail.json.sigstore`), and readable at https://readystack.dev/products/memcached/trail/1.6.46-CE-ubuntu24.04-r1.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r2.trail.json`, published beside this archive and signed with the release key (`ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r2.trail.json.sigstore`), and readable at https://readystack.dev/products/memcached/trail/1.6.46-CE-ubuntu24.04-r2.
 

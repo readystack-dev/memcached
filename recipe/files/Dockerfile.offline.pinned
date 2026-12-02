@@ -1,6 +1,6 @@
 # GENERATED L-009 hermetic C build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned bases; vendored source (in-tree deps) + extra build debs + runtime debs from Dockerfile.vendor.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cbuild
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cbuild
 # dpkg-install the vendored EXTRA build debs (pkg-config/libssl-dev/...) — gcc/make are in the builder.
 RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     set --; for f in /tmp/bdebs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -10,7 +10,7 @@ RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
 WORKDIR /src
 COPY vendored/memcached-src/ .
-ARG SOURCE_DATE_EPOCH=1795950102
+ARG SOURCE_DATE_EPOCH=1796190787
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 RUN ./configure --prefix=/opt/memcached --enable-tls
 RUN make -j"$(nproc)"
@@ -28,11 +28,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1795950102
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796190787
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1795950102
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796190787
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'memcache:x:999:999::/home/memcache:/bin/sh\n' >> /rootfs/etc/passwd && printf 'memcache:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/home/memcache && chown -R 999:999 /rootfs/home/memcache
@@ -52,14 +52,14 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1795950102
+ARG SOURCE_DATE_EPOCH=1796190787
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin PATH=/opt/memcached/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 LABEL org.opencontainers.image.title="memcached"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/memcached"
 LABEL org.opencontainers.image.description="memcached 1.6.46 in-memory key-value cache, compiled from source, non-root on port 11211"
-LABEL org.opencontainers.image.version="1.6.46-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="1.6.46-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="memcached"
 LABEL readystack.edition="CE"

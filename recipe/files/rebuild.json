@@ -6,9 +6,9 @@
       "ref": "golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5"
     },
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795950102,
-    "tree_hash": "sha256:cf192ce408804e13ce9f0bbb2d1a8cc191455e5c4447d53e0215e8786975058e"
+    "source_date_epoch": 1796190787,
+    "tree_hash": "sha256:98f92d29e5f467d26f3f0475fae59c80af7d3d96201801cf9fd0c247a9b428f1"
   },
   "probe": {
     "exec": "bash -c 'exec 3<>/dev/tcp/127.0.0.1/11211 && printf \"version\\r\\n\" >&3 && IFS= read -r -t 5 l <&3 && case \"$l\" in VERSION*) exit 0;; esac; exit 1'",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:fe3dc9beb6509bf71a5deb6cc192d46a10a8e3769f2098a10c8ea41e0427f585",
-    "image_manifest_digest": "sha256:391c6af57d420165f6b5bb90665321e873d5ac23bb8b6ecd05a5e0cd0c41a657",
-    "name": "docker.io/readystack/memcached:1.6.46-CE-ubuntu24.04-r1"
+    "config_digest": "sha256:ce5ad87b8ce9d6166075f99ea985fd84002d7776c57214c12c1e0d9955739152",
+    "image_manifest_digest": "sha256:8a2d93856f42b683a7e13150c8e743a91ddcae02226d25982fb8f71c1db1084d",
+    "name": "docker.io/readystack/memcached:1.6.46-CE-ubuntu24.04-r2"
   }
 }

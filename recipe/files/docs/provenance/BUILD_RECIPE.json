@@ -1,14 +1,14 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "memcached",
-  "image": "readystack/memcached:1.6.46-CE-ubuntu24.04-r1",
+  "image": "readystack/memcached:1.6.46-CE-ubuntu24.04-r2",
   "build_method": "source-rebuild-c",
   "source": {
     "repo": "https://github.com/memcached/memcached",
     "ref": "1.6.46",
     "commit": "9169bcaacbb2a11859fe6a7fc3a370a1385bf9a2",
-    "source_date_epoch": 1795950102,
-    "source_date_epoch_provenance": "the time release 1.6.46-CE-ubuntu24.04-r1 was cut (2026-11-29T11:01:42Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9169bcaacbb2, dated 2026-11-28T22:43:15Z (source.commit_epoch).",
+    "source_date_epoch": 1796190787,
+    "source_date_epoch_provenance": "the time release 1.6.46-CE-ubuntu24.04-r2 was cut (2026-12-02T05:53:07Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9169bcaacbb2, dated 2026-11-28T22:43:15Z (source.commit_epoch).",
     "build_system": "make",
     "builder_image": "ubuntu:24.04",
     "build_packages": [

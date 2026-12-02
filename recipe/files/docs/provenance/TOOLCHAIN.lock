@@ -7,22 +7,22 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1310,
+  "chain_id": 1344,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -69,9 +69,9 @@
     "install_prefix": "/opt/memcached",
     "ref": "1.6.46",
     "repo": "https://github.com/memcached/memcached",
-    "source_date_epoch": 1795950102,
+    "source_date_epoch": 1796190787,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 1.6.46-CE-ubuntu24.04-r1 was cut (2026-11-29T11:01:42Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9169bcaacbb2, dated 2026-11-28T22:43:15Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 1.6.46-CE-ubuntu24.04-r2 was cut (2026-12-02T05:53:07Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9169bcaacbb2, dated 2026-11-28T22:43:15Z (source.commit_epoch).",
     "source_prep": [
       "./autogen.sh && grep -qx 'm4_define(\\[VERSION_NUMBER\\], \\[1.6.46\\])' version.m4"
     ],
