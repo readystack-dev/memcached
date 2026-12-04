@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:8a2d93856f42b683a7e13150c8e743a91ddcae02226d25982fb8f71c1db1084d
-config_digest=sha256:ce5ad87b8ce9d6166075f99ea985fd84002d7776c57214c12c1e0d9955739152
-tag=readystack/memcached:1.6.46-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:8b0750f76f78d50bae3a5570bacc7212217a1f64269ae3c9bbc7714c3a92d798
+config_digest=sha256:85aed5228e55c70d56b46328cdc3db29207130b8315858e76368c336a0129550
+tag=readystack/memcached:1.6.46-CE-ubuntu24.04-r3
 probe_port=11211
 probe_path=/
 probe_timeout=180
