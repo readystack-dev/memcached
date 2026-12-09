@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796332961,
-    "tree_hash": "sha256:26e4ad80ab8909566354d6bf02a9e9220d9ea2c3a63cd9b324a4a4539f769062"
+    "source_date_epoch": 1796793839,
+    "tree_hash": "sha256:723599b6fc84002f8c547c0140ed79b24d1bf57a72f6d96bb50ecca408af453c"
   },
   "probe": {
     "exec": "bash -c 'exec 3<>/dev/tcp/127.0.0.1/11211 && printf \"version\\r\\n\" >&3 && IFS= read -r -t 5 l <&3 && case \"$l\" in VERSION*) exit 0;; esac; exit 1'",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:85aed5228e55c70d56b46328cdc3db29207130b8315858e76368c336a0129550",
-    "image_manifest_digest": "sha256:8b0750f76f78d50bae3a5570bacc7212217a1f64269ae3c9bbc7714c3a92d798",
-    "name": "docker.io/readystack/memcached:1.6.46-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:bffca826002c4a6942426658e25a35fb954ff0425ac685c928645a70b109a0ea",
+    "image_manifest_digest": "sha256:4ee201fe0b3455bed984ccb2bcfc33e6f8675aa08f1b58bb390d7764d3a83972",
+    "name": "docker.io/readystack/memcached:1.6.46-CE-ubuntu24.04-r4"
   }
 }

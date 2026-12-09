@@ -502,8 +502,10 @@
 644	vendored/build-debs/libasan8_14.2.0-4ubuntu2~24.04.1_amd64.deb
 644	vendored/build-debs/libatomic1_14.2.0-4ubuntu2~24.04.1_amd64.deb
 644	vendored/build-debs/libbinutils_2.42-4ubuntu2.11_amd64.deb
-644	vendored/build-debs/libc-dev-bin_2.39-0ubuntu8.12_amd64.deb
-644	vendored/build-debs/libc6-dev_2.39-0ubuntu8.12_amd64.deb
+644	vendored/build-debs/libc-bin_2.39-0ubuntu8.13_amd64.deb
+644	vendored/build-debs/libc-dev-bin_2.39-0ubuntu8.13_amd64.deb
+644	vendored/build-debs/libc6-dev_2.39-0ubuntu8.13_amd64.deb
+644	vendored/build-debs/libc6_2.39-0ubuntu8.13_amd64.deb
 644	vendored/build-debs/libcc1-0_14.2.0-4ubuntu2~24.04.1_amd64.deb
 644	vendored/build-debs/libcrypt-dev_1%3a4.4.36-4build1_amd64.deb
 644	vendored/build-debs/libctf-nobfd0_2.42-4ubuntu2.11_amd64.deb
@@ -536,7 +538,7 @@
 644	vendored/build-debs/libstdc++-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb
 644	vendored/build-debs/libtsan2_14.2.0-4ubuntu2~24.04.1_amd64.deb
 644	vendored/build-debs/libubsan1_14.2.0-4ubuntu2~24.04.1_amd64.deb
-644	vendored/build-debs/linux-libc-dev_6.8.0-151.151_amd64.deb
+644	vendored/build-debs/linux-libc-dev_6.8.0-155.155_amd64.deb
 644	vendored/build-debs/lto-disabled-list_47_all.deb
 644	vendored/build-debs/m4_1.4.19-4build1_amd64.deb
 644	vendored/build-debs/make_4.3-4.1build2_amd64.deb
@@ -558,7 +560,7 @@
 644	vendored/chisel/debs/coreutils_9.4-3ubuntu6.3.deb
 644	vendored/chisel/debs/dash_0.5.12-6ubuntu5.deb
 644	vendored/chisel/debs/grep_3.11-4build1.deb
-644	vendored/chisel/debs/libc6_2.39-0ubuntu8.12.deb
+644	vendored/chisel/debs/libc6_2.39-0ubuntu8.13.deb
 644	vendored/chisel/debs/libevent-2.1-7t64_2.1.12-stable-9ubuntu2.3.deb
 644	vendored/chisel/debs/libpcre2-8-0_10.42-4ubuntu2.2.deb
 644	vendored/chisel/debs/libselinux1_3.5-2ubuntu2.1.deb

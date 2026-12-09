@@ -1,6 +1,6 @@
-# Build kit for `readystack/memcached:1.6.46-CE-ubuntu24.04-r3`
+# Build kit for `readystack/memcached:1.6.46-CE-ubuntu24.04-r4`
 
-This archive rebuilds the linux/amd64 image `readystack/memcached:1.6.46-CE-ubuntu24.04-r3` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:8b0750f76f78d50bae3a5570bacc7212217a1f64269ae3c9bbc7714c3a92d798` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/memcached:1.6.46-CE-ubuntu24.04-r4` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:4ee201fe0b3455bed984ccb2bcfc33e6f8675aa08f1b58bb390d7764d3a83972` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/memcached; the product page is https://readystack.dev/products/memcached.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r3.tar.gz    # -p keeps each file's mode
-cd 1.6.46-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r4.tar.gz    # -p keeps each file's mode
+cd 1.6.46-CE-ubuntu24.04-r4
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r3.rebuild.json.sigstore https://readystack.dev/api/kit/memcached/1.6.46-CE-ubuntu24.04-r3/files/ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r3.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r3.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r4.rebuild.json.sigstore https://readystack.dev/api/kit/memcached/1.6.46-CE-ubuntu24.04-r4/files/ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r4.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-memcached-1.6.46-CE-ubuntu24.04-r4.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).
